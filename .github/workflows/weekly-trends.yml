@@ -1,0 +1,39 @@
+name: Weekly Pinterest fashion trends
+
+on:
+  # schedule:
+    # Uncomment to run every Monday 07:00 UTC once your secrets are set:
+    # - cron: "0 7 * * 1"
+  workflow_dispatch: {}    # "Run workflow" button for manual runs
+
+permissions:
+  contents: write          # to commit the weekly snapshot back to data/history
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run agent
+        env:
+          PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
+          PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
+          PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
+          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          REPORT_LANGUAGE: ${{ vars.REPORT_LANGUAGE || 'English' }}
+        run: python -m trends_agent.main
+      - name: Save history
+        if: success()
+        run: |
+          git config user.name "trends-agent"
+          git config user.email "trends-agent@users.noreply.github.com"
+          git add data/history
+          git diff --cached --quiet || git commit -m "Trend snapshot $(date -u +%F)"
+          git push

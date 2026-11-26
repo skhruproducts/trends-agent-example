@@ -40,7 +40,7 @@ class Settings:
     pinterest_refresh_token: str = os.getenv("PINTEREST_REFRESH_TOKEN", "")
 
     slack_webhook_url: str = os.getenv("SLACK_WEBHOOK_URL", "")
-    claude_model: str = os.getenv("CLAUDE_MODEL", "claude-opus-5-5")
+    ai_model: str = os.getenv("AI_MODEL", "claude-opus-5-5")
     report_language: str = os.getenv("REPORT_LANGUAGE", "English")
 
     history_dir: Path = field(

@@ -126,5 +126,5 @@ def analyse_category(by_type: dict[str, list[dict]], previous: Optional[dict]) -
         "top_volume_this_month": sorted(
             [r for r in recs if "monthly" in r["ranks"]], key=lambda r: r["ranks"]["monthly"]
         )[:TOP_N],
-        "_all": kws,  # stored in history, stripped before sending to Claude
+        "_all": kws,  # stored in history, stripped before sending to the AI model
     }

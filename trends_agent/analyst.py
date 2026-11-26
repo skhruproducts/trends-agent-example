@@ -1,7 +1,8 @@
-"""Claude turns the computed signals into a readable trend report with predictions."""
+"""The AI model turns the computed signals into a readable trend report with predictions."""
 from __future__ import annotations
 
 import json
+import os
 from typing import List, Optional
 
 from pydantic import BaseModel, Field
@@ -72,7 +73,7 @@ def write_report(model: str, language: str, week_of: str, signals: dict[str, dic
                  last_predictions: Optional[list] = None) -> WeeklyReport:
     import anthropic
 
-    client = anthropic.Anthropic()
+    client = anthropic.Anthropic(api_key=os.environ["AI_API_KEY"])
     payload = {
         "week_of": week_of,
         "region": "France",
@@ -97,7 +98,7 @@ def write_report(model: str, language: str, week_of: str, signals: dict[str, dic
         output_format=WeeklyReport,
     )
     if response.stop_reason == "refusal":
-        raise RuntimeError(f"Claude declined the request: {response.stop_details}")
+        raise RuntimeError(f"The AI model declined the request: {response.stop_details}")
     if response.stop_reason == "max_tokens" or response.parsed_output is None:
         raise RuntimeError(f"Report incomplete (stop_reason={response.stop_reason})")
     return response.parsed_output

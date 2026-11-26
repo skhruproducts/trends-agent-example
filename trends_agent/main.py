@@ -1,4 +1,4 @@
-"""Weekly run: fetch Pinterest FR fashion trends -> compute signals -> Claude report -> Slack.
+"""Weekly run: fetch Pinterest FR fashion trends -> compute signals -> AI report -> Slack.
 
     python -m trends_agent.main                 # real run, posts to Slack
     python -m trends_agent.main --dry-run       # print the Slack payload instead of posting
@@ -45,7 +45,7 @@ def run(args) -> int:
     from .analyst import write_report
 
     report = write_report(
-        s.claude_model, s.report_language, week_of, signals,
+        s.ai_model, s.report_language, week_of, signals,
         last_predictions=(prev or {}).get("predictions"),
     )
 

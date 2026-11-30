@@ -16,7 +16,7 @@ Every week the agent:
 
 ## Try it without any API keys
 
-You need Python 3.10 or newer. This command uses synthetic data and prints the Slack message
+You need Python 3.9 or newer. This command uses synthetic data and prints the Slack message
 instead of posting it. It still needs an AI API key for the writing step.
 
 ```bash

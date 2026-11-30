@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import warnings
 from typing import List, Optional
 
 from pydantic import BaseModel, Field
@@ -86,6 +87,8 @@ def write_report(model: str, language: str, week_of: str, signals: dict[str, dic
     )
 
     # Server-side fallbacks: if the model declines, the API re-runs on a fallback model.
+    # Older SDKs warn that output_format is deprecated but still need it to parse; silence it.
+    warnings.filterwarnings("ignore", message=".*output_format.*deprecated", category=DeprecationWarning)
     response = client.beta.messages.parse(
         model=model,
         max_tokens=16000,
